@@ -1,0 +1,29 @@
+# robot dedicated to mini-app
+name: mini-app
+
+# run only when mini-app/ changes
+on:
+  push:
+    paths:
+      - mini-app/**
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: run tests
+        run: bash mini-app/test.sh
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build image
+        run: docker build -t mini-app:ci mini-app/
+      - name: run and verify
+        run: |
+          docker run -d -p 8080:80 --name app mini-app:ci
+          sleep 3
+          curl -f http://localhost:8080 | grep "Mini App"

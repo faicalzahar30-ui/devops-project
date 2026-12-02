@@ -1,0 +1,7 @@
+#!/bin/bash
+#!/bin/bash
+test -f mini-app/index.html || { echo "FAIL: index.html missing"; exit 1; }
+grep -q "Mini App" mini-app/index.html || { echo "FAIL: text missing"; exit 1; }
+echo "ALL TESTS PASSED"
+EOF
+
